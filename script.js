@@ -139,5 +139,8 @@ function sellWeapon() {
     let currentWeapon = inventory.shift();
     // Shift() removes the 1st element from the array and returns it inot the variable currentWeapon
     text.innerText = "You sold a " + currentWeapon + ".";
+    text.innerText += " In your inventory you have: " + inventory;
+  } else {
+    text.innerText = "Don't sell your only weapon!";
   }
 }
