@@ -127,5 +127,17 @@ function buyWeapon() {
     }
   } else {
     text.innerText = "You already have the most powerful weapon!";
+    button2.innerText = "Sell weapon for 15 gold";
+    button2.onclick = sellWeapon;
+  }
+}
+
+function sellWeapon() {
+  if (inventory.length > 1) {
+    gold += 15;
+    goldText.innerText = gold;
+    let currentWeapon = inventory.shift();
+    // Shift() removes the 1st element from the array and returns it inot the variable currentWeapon
+    text.innerText = "You sold a " + currentWeapon + ".";
   }
 }
