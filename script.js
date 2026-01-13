@@ -219,7 +219,7 @@ function attack() {
   text.innerText = "The " + monsters[fighting].name + " attacks";
   text.innerText +=
     "You attack it with your " + weapons[currentWeapon].name + ".";
-  health -= monsters[fighting].level;
+  health -= getMonsterAttackValue(monsters[fighting].level);
 
   // Math.floor takes the random number Math.random creates (0 - 1), and rounds down to the nearest whole number
   monsterHealth -=
@@ -232,6 +232,12 @@ function attack() {
   } else if (monsterHealth <= 0) {
     fighting === 2 ? winGame() : defeatMonster();
   }
+}
+
+function getMonsterAttackValue(level) {
+  let hit = level * 5 - Math.floor(Math.random() * xp);
+  console.log(hit);
+  return hit;
 }
 
 function dodge() {
