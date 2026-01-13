@@ -194,7 +194,10 @@ function attack() {
   text.innerText +=
     "You attack it with your " + weapons[currentWeapon].name + ".";
   health -= monsters[fighting].level;
-  monsterHealth -= weapons[currentWeapon].power;
+
+  // Math.floor takes the random number Math.random creates (0 - 1), and rounds down to the nearest whole number
+  monsterHealth -=
+    weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;
 }
 
 function dodge() {}
