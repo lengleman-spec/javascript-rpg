@@ -1,6 +1,6 @@
 let xp = 0;
 let health = 100;
-let gold = 5;
+let gold = 50;
 let currentWeapon = 0;
 let fighting;
 let monsterHealth;
@@ -123,7 +123,7 @@ button2.onclick = goCave;
 button3.onclick = fightDragon;
 
 function update(location) {
-  monsterStats.computedStyleMap.display = "none";
+  monsterStats.style.display = "none";
   button1.innerText = location["button text"][0];
   button2.innerText = location["button text"][1];
   button3.innerText = location["button text"][2];
@@ -154,7 +154,7 @@ function buyHealth() {
     goldText.innerText = gold;
     healthText.innerText = health;
   } else {
-    text.innerText = "You do not have enough gold to guy this.";
+    text.innerText = "You do not have enough gold to buy this.";
   }
 }
 
@@ -211,7 +211,7 @@ function goFight() {
   update(locations[3]);
   monsterHealth = monsters[fighting].health;
   monsterStats.computedStyleMap.display = "block";
-  monsterNameText.innerText = monsters[fighting].name;
+  monsterName.innerText = monsters[fighting].name;
   monsterHealthText.innerText = monsterHealth;
 }
 
