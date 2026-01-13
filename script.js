@@ -198,6 +198,12 @@ function attack() {
   // Math.floor takes the random number Math.random creates (0 - 1), and rounds down to the nearest whole number
   monsterHealth -=
     weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;
+  healthText.innerText = health;
+  monsterHealthText.innerText = monsterHealth;
+
+  if (health <= 0) {
+    lose();
+  }
 }
 
 function dodge() {}
